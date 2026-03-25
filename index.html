@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آيات قرآنية كريمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96a;
+  --gold-pale:   #f5e6b3;
+  --gold-dim:    rgba(201,168,76,0.12);
+  --dark:        #07070d;
+  --dark-2:      #0e0e18;
+  --dark-3:      #161622;
+  --dark-4:      #1f1f2e;
+  --dark-5:      #272738;
+  --text:        #f0e8d5;
+  --text-sub:    #c8b88a;
+  --text-muted:  #7a6e56;
+  --teal:        #2e8b72;
+  --teal-light:  #4abf9d;
+  --card-border: rgba(201,168,76,0.18);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Amiri', serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─── BACKGROUND ─── */
+#bg-gradient {
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% -5%,  #1e1808 0%, transparent 65%),
+    radial-gradient(ellipse 60%  40% at 10% 80%,  #0a1520 0%, transparent 60%),
+    radial-gradient(ellipse 50%  35% at 90% 20%,  #150d20 0%, transparent 55%),
+    var(--dark);
+}
+
+#stars { position:fixed;inset:0;z-index:1;pointer-events:none; }
+.star {
+  position:absolute;border-radius:50%;
+  animation:twinkle var(--d,3s) var(--delay,0s) ease-in-out infinite;opacity:0;
+}
+@keyframes twinkle {
+  0%,100%{opacity:0;transform:scale(.7);}
+  50%{opacity:var(--op,.5);transform:scale(1);}
+}
+.shoot {
+  position:absolute;width:2px;height:80px;
+  background:linear-gradient(to bottom,transparent,var(--gold-pale),transparent);
+  border-radius:2px;
+  animation:shoot var(--sd,6s) var(--sdelay,2s) linear infinite;opacity:0;
+  transform-origin:top center;
+}
+@keyframes shoot {
+  0%{opacity:0;transform:translateY(-100px) rotate(var(--angle,40deg));}
+  10%{opacity:.7;}
+  60%{opacity:0;transform:translateY(600px) rotate(var(--angle,40deg));}
+  100%{opacity:0;transform:translateY(600px) rotate(var(--angle,40deg));}
+}
+
+#aurora { position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden; }
+.ab {
+  position:absolute;left:-30%;width:160%;height:280px;
+  border-radius:50%;filter:blur(80px);opacity:.04;
+  animation:auroraDrift var(--ad,18s) ease-in-out infinite alternate;
+}
+.ab1{top:5%;background:radial-gradient(ellipse,#c9a84c,transparent 70%);--ad:20s;}
+.ab2{top:60%;background:radial-gradient(ellipse,#2e8b72,transparent 70%);--ad:26s;animation-direction:alternate-reverse;}
+.ab3{top:25%;background:radial-gradient(ellipse,#4a3080,transparent 70%);--ad:15s;}
+@keyframes auroraDrift {
+  from{transform:translateX(-8%) scaleY(1);}
+  to{transform:translateX(8%) scaleY(1.3);}
+}
+
+/* ─── GEOMETRY CORNERS ─── */
+.geo-corner {
+  position:fixed;pointer-events:none;z-index:2;
+  width:220px;height:220px;opacity:.08;
+}
+.gc-tr{top:0;right:0;}
+.gc-bl{bottom:0;left:0;transform:rotate(180deg);}
+
+/* ─── ARCH FRAMES ─── */
+.arch-frame {
+  position:fixed;left:50%;transform:translateX(-50%);
+  width:100vw;max-width:1100px;pointer-events:none;z-index:3;
+}
+.arch-frame.top{top:0;}
+.arch-frame.bot{bottom:0;transform:translateX(-50%) scaleY(-1);}
+
+/* ─── PAGE ─── */
+.page {
+  position:relative;z-index:10;
+  width:100%;max-width:840px;
+  padding:72px 24px 96px;
+  display:flex;flex-direction:column;align-items:center;gap:46px;
+}
+
+/* ─── HEADER ─── */
+.header {
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  animation:slideDown .9s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes slideDown {
+  from{opacity:0;transform:translateY(-36px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.medallion { width:100px;height:100px;position:relative;animation:spinOuter 40s linear infinite; }
+@keyframes spinOuter{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+.medallion-inner{position:absolute;inset:0;animation:spinOuter 40s linear infinite reverse;}
+
+.header-title {
+  font-family:'Amiri Quran',serif;
+  font-size:clamp(2rem,5.5vw,3.5rem);
+  color:var(--gold-light);line-height:1.35;letter-spacing:.04em;
+  text-shadow:0 0 70px rgba(201,168,76,.5),0 2px 6px rgba(0,0,0,.7);
+}
+.header-sub { font-size:1rem;color:var(--text-muted);letter-spacing:.06em; }
+
+.orn-line {
+  display:flex;align-items:center;gap:12px;width:280px;
+}
+.orn-line::before,.orn-line::after {
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.orn-line span{color:var(--gold);font-size:.8rem;letter-spacing:.15em;}
+
+.counter-pill {
+  display:flex;align-items:center;gap:8px;
+  background:var(--gold-dim);border:1px solid rgba(201,168,76,.2);
+  border-radius:100px;padding:5px 20px;
+  font-size:.82rem;color:var(--text-sub);
+  transition:opacity .5s;
+}
+.counter-pill .cn {
+  font-family:'Amiri Quran',serif;font-size:.95rem;color:var(--gold-light);
+  min-width:22px;text-align:center;transition:transform .3s,opacity .3s;
+}
+.cn.flip{animation:numFlip .3s ease;}
+@keyframes numFlip{
+  0%{opacity:1;transform:translateY(0);}
+  40%{opacity:0;transform:translateY(-8px);}
+  60%{opacity:0;transform:translateY(8px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+
+/* ─── CARD ─── */
+.card-outer { width:100%;position:relative;animation:riseUp .9s .25s cubic-bezier(.22,1,.36,1) both; }
+@keyframes riseUp {
+  from{opacity:0;transform:translateY(44px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.card-ring {
+  position:absolute;inset:-2px;border-radius:30px;z-index:0;
+  background:conic-gradient(
+    from var(--a,0deg),
+    transparent 0%, rgba(201,168,76,.15) 10%,
+    rgba(201,168,76,.55) 20%, rgba(201,168,76,.15) 30%,
+    transparent 40%
+  );
+  animation:ringRot 9s linear infinite;
+  opacity:.65;
+}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg;}
+@keyframes ringRot{to{--a:360deg;}}
+
+.card {
+  position:relative;z-index:1;
+  background:linear-gradient(150deg,#161622 0%,#0e0e18 55%,#131321 100%);
+  border:1px solid var(--card-border);
+  border-radius:28px;
+  padding:54px 54px 48px;
+  min-height:340px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  overflow:hidden;
+  box-shadow:0 0 0 1px rgba(201,168,76,.04) inset,0 44px 110px rgba(0,0,0,.7),0 0 90px rgba(201,168,76,.03) inset;
+}
+.card::before {
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(201,168,76,.045),transparent 68%);
+  pointer-events:none;
+}
+.card::after {
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(201,168,76,.022) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(201,168,76,.022) 40px);
+  pointer-events:none;
+}
+.card-top-line,.card-bot-line {
+  position:absolute;left:18%;right:18%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent);opacity:.55;
+}
+.card-top-line{top:0;} .card-bot-line{bottom:0;}
+
+/* Corner ornaments — all 4 */
+.cnr{position:absolute;width:58px;height:58px;opacity:.28;pointer-events:none;z-index:2;}
+.cnr-tr{top:14px;right:14px;}
+.cnr-tl{top:14px;left:14px;transform:scaleX(-1);}
+.cnr-br{bottom:14px;right:14px;transform:scaleY(-1);}
+.cnr-bl{bottom:14px;left:14px;transform:scale(-1,-1);}
+
+/* ─── PLACEHOLDER ─── */
+.placeholder {
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  transition:opacity .45s,transform .5s;
+}
+.placeholder.gone{opacity:0;transform:scale(.9) translateY(10px);pointer-events:none;position:absolute;}
+.book-icon{width:76px;opacity:.22;animation:floatY 5s ease-in-out infinite;}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-11px) rotate(1.2deg);}}
+.ph-text{color:var(--text-muted);font-size:1.05rem;text-align:center;line-height:1.8;}
+
+/* ─── VERSE BLOCK ─── */
+.verse-block {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:0;
+  opacity:0;transform:translateY(24px) scale(.97);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);
+}
+.verse-block.show{opacity:1;transform:translateY(0) scale(1);}
+
+/* Arabic */
+.verse-arabic {
+  font-family:'Amiri Quran',serif;
+  font-size:clamp(1.5rem,3.8vw,2.3rem);
+  line-height:2.4;text-align:center;direction:rtl;
+  color:var(--text);word-spacing:.12em;letter-spacing:.025em;
+  padding:0 8px;
+}
+.verse-arabic.shimmer,
+.trans-text.shimmer {
+  background:linear-gradient(90deg,var(--dark-4) 25%,var(--dark-5) 50%,var(--dark-4) 75%);
+  background-size:200% 100%;
+  animation:shimAnim 1.5s ease infinite;
+  border-radius:10px;color:transparent;
+}
+.verse-arabic.shimmer{min-height:140px;width:88%;margin:0 auto;}
+.trans-text.shimmer{min-height:64px;width:100%;}
+@keyframes shimAnim{from{background-position:200% 0;}to{background-position:-200% 0;}}
+
+/* Divider */
+.v-divider{
+  display:flex;align-items:center;gap:14px;
+  margin:24px 0 22px;width:55%;
+}
+.v-divider::before,.v-divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent);
+}
+.v-diamond{
+  width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;
+  box-shadow:0 0 10px rgba(201,168,76,.7);
+}
+
+/* Translation box */
+.trans-box {
+  background:linear-gradient(140deg,rgba(201,168,76,.055),rgba(201,168,76,.02));
+  border:1px solid rgba(201,168,76,.13);
+  border-radius:16px;padding:24px 30px;width:100%;
+  position:relative;overflow:hidden;
+}
+.trans-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.32),transparent);
+}
+.trans-box::after{
+  content:'';position:absolute;bottom:0;left:30%;right:30%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.12),transparent);
+}
+.trans-label{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);opacity:.55;margin-bottom:12px;
+  font-family:'EB Garamond',serif;
+  display:flex;align-items:center;gap:8px;
+}
+.trans-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.2),transparent);}
+.trans-text {
+  font-family:'EB Garamond',serif;
+  font-size:clamp(1rem,2.3vw,1.22rem);
+  line-height:1.9;color:var(--text-sub);
+  direction:ltr;text-align:left;font-style:italic;
+}
+
+/* Meta row */
+.meta-row {
+  display:flex;align-items:center;gap:10px;
+  flex-wrap:wrap;justify-content:center;margin-top:26px;
+}
+.meta-chip {
+  display:flex;align-items:center;gap:7px;
+  padding:8px 20px;border-radius:100px;
+  font-size:.85rem;letter-spacing:.04em;
+  transition:transform .2s;cursor:default;
+}
+.meta-chip:hover{transform:translateY(-1px);}
+.chip-surah{background:rgba(46,139,114,.1);border:1px solid rgba(46,139,114,.28);color:#9dd6c5;}
+.chip-surah .chip-dot{background:var(--teal-light);}
+.chip-ayah{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);color:var(--gold-pale);}
+.chip-ayah .chip-dot{background:var(--gold);}
+.chip-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;box-shadow:0 0 5px currentColor;}
+
+/* Copy btn */
+.copy-btn {
+  background:none;border:1px solid rgba(201,168,76,.18);
+  border-radius:100px;padding:8px 18px;
+  color:var(--text-muted);font-family:'Amiri',serif;font-size:.82rem;
+  cursor:pointer;letter-spacing:.04em;
+  display:flex;align-items:center;gap:7px;
+  transition:all .25s;
+}
+.copy-btn:hover{border-color:rgba(201,168,76,.45);color:var(--gold-pale);background:rgba(201,168,76,.05);}
+.copy-btn.copied{border-color:rgba(46,139,114,.5);color:#9dd6c5;background:rgba(46,139,114,.07);}
+
+/* ─── BUTTON ─── */
+.btn-area {
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  animation:riseUp .9s .5s cubic-bezier(.22,1,.36,1) both;
+}
+.main-btn {
+  position:relative;padding:20px 64px;border:none;border-radius:100px;
+  font-family:'Amiri',serif;font-size:1.2rem;letter-spacing:.06em;
+  color:var(--dark);cursor:pointer;overflow:hidden;
+  background:linear-gradient(135deg,#f0d870,#c9a84c,#a07828);
+  box-shadow:0 6px 32px rgba(201,168,76,.42),0 2px 8px rgba(0,0,0,.45),0 0 0 0 rgba(201,168,76,.2);
+  transition:transform .2s,box-shadow .3s;
+}
+.main-btn::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 55%);
+  pointer-events:none;
+}
+.main-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 14px 48px rgba(201,168,76,.58),0 4px 14px rgba(0,0,0,.45),0 0 0 7px rgba(201,168,76,.1);
+}
+.main-btn:active{transform:translateY(0) scale(.99);}
+.main-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+.btn-pulse{
+  position:absolute;inset:-4px;border-radius:inherit;
+  border:1px solid rgba(201,168,76,.35);
+  animation:bPulse 2.5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes bPulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.07);opacity:0;}}
+
+.ripple {
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  transform:scale(0);animation:ripAnim .55s linear;pointer-events:none;
+}
+@keyframes ripAnim{to{transform:scale(4);opacity:0;}}
+
+.btn-label{position:relative;z-index:1;display:flex;align-items:center;gap:10px;}
+.btn-spark{width:18px;height:18px;transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.main-btn:hover .btn-spark{transform:rotate(80deg) scale(1.2);}
+
+/* Progress */
+.prog-track{
+  width:190px;height:3px;border-radius:2px;
+  background:rgba(201,168,76,.1);overflow:hidden;
+  transition:opacity .5s;
+}
+.prog-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transition:width .55s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 8px rgba(201,168,76,.55);
+}
+
+.hint-txt{font-size:.78rem;color:var(--text-muted);letter-spacing:.05em;}
+
+/* ─── FOOTER ─── */
+.footer-q {
+  font-family:'Amiri Quran',serif;font-size:1.05rem;
+  color:var(--text-muted);text-align:center;line-height:2;
+  animation:riseUp .9s .7s both;
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position:fixed;bottom:32px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,var(--dark-3),var(--dark-4));
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:100px;padding:11px 30px;
+  font-size:.88rem;color:var(--gold-pale);letter-spacing:.04em;
+  box-shadow:0 8px 32px rgba(0,0,0,.55);
+  z-index:100;opacity:0;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:580px){
+  .card{padding:36px 22px 32px;}
+  .main-btn{padding:17px 40px;font-size:1.08rem;}
+  .v-divider{width:80%;}
+  .trans-text{font-size:.95rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="bg-gradient"></div>
+<div id="stars"></div>
+<div id="aurora">
+  <div class="ab ab1"></div>
+  <div class="ab ab2"></div>
+  <div class="ab ab3"></div>
+</div>
+
+<!-- Corner geometry -->
+<svg class="geo-corner gc-tr" viewBox="0 0 220 220" fill="none">
+  <path d="M220 0 Q0 0 0 220" stroke="#c9a84c" stroke-width=".9"/>
+  <path d="M220 28 Q28 28 28 220" stroke="#c9a84c" stroke-width=".5" opacity=".6"/>
+  <path d="M220 56 Q56 56 56 220" stroke="#c9a84c" stroke-width=".4" opacity=".3"/>
+  <circle cx="10" cy="10" r="4.5" fill="#c9a84c" opacity=".6"/>
+  <circle cx="10" cy="10" r="12" stroke="#c9a84c" stroke-width=".6" fill="none" opacity=".3"/>
+</svg>
+<svg class="geo-corner gc-bl" viewBox="0 0 220 220" fill="none">
+  <path d="M220 0 Q0 0 0 220" stroke="#c9a84c" stroke-width=".9"/>
+  <path d="M220 28 Q28 28 28 220" stroke="#c9a84c" stroke-width=".5" opacity=".6"/>
+  <circle cx="10" cy="10" r="4.5" fill="#c9a84c" opacity=".6"/>
+</svg>
+
+<!-- Top arch -->
+<div class="arch-frame top">
+  <svg viewBox="0 0 1100 108" fill="none" style="width:100%;opacity:.15">
+    <path d="M0 108 Q550 0 1100 108" stroke="#c9a84c" stroke-width="1.5"/>
+    <path d="M55 108 Q550 16 1045 108" stroke="#c9a84c" stroke-width=".6" opacity=".5"/>
+    <path d="M170 108 Q420 52 670 108" stroke="#c9a84c" stroke-width=".4" opacity=".35"/>
+    <path d="M430 108 Q680 52 930 108" stroke="#c9a84c" stroke-width=".4" opacity=".35"/>
+    <circle cx="550" cy="3" r="5.5" fill="#c9a84c" opacity=".9"/>
+    <circle cx="550" cy="3" r="15" stroke="#c9a84c" stroke-width=".7" fill="none" opacity=".5"/>
+    <circle cx="550" cy="3" r="28" stroke="#c9a84c" stroke-width=".35" fill="none" opacity=".25"/>
+    <line x1="0" y1="107.5" x2="1100" y2="107.5" stroke="#c9a84c" stroke-width=".4" opacity=".3"/>
+  </svg>
+</div>
+<!-- Bottom arch -->
+<div class="arch-frame bot">
+  <svg viewBox="0 0 1100 108" fill="none" style="width:100%;opacity:.12">
+    <path d="M0 108 Q550 0 1100 108" stroke="#c9a84c" stroke-width="1.3"/>
+    <circle cx="550" cy="3" r="5" fill="#c9a84c" opacity=".8"/>
+    <line x1="0" y1="107.5" x2="1100" y2="107.5" stroke="#c9a84c" stroke-width=".4" opacity=".3"/>
+  </svg>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main class="page">
+
+  <header class="header">
+    <!-- Medallion -->
+    <svg class="medallion" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#c9a84c" stroke-width=".7" stroke-dasharray="4 6" opacity=".35"/>
+      <circle cx="50" cy="50" r="40" stroke="#c9a84c" stroke-width=".5" opacity=".2"/>
+      <g class="medallion-inner">
+        <circle cx="50" cy="50" r="30" stroke="#c9a84c" stroke-width=".8" opacity=".3"/>
+        <path d="M50 22L53.5 39L67 30L58 44L75 47L58 50L67 63L53.5 54L50 71L46.5 54L33 63L42 50L25 47L42 44L33 30L46.5 39Z"
+              fill="#c9a84c" opacity=".82"/>
+        <circle cx="50" cy="50" r="7" fill="#c9a84c" opacity=".3"/>
+        <circle cx="50" cy="50" r="3" fill="#c9a84c" opacity=".8"/>
+      </g>
+    </svg>
+
+    <h1 class="header-title">آيات قرآنية كريمة</h1>
+    <div class="orn-line"><span>✦</span></div>
+    <p class="header-sub">تأمّل في كلام الله العظيم</p>
+
+    <div class="counter-pill" id="counterPill" style="opacity:0">
+      <span>آية رقم</span>
+      <span class="cn" id="cn">٠</span>
+      <span>من ٢٠</span>
+    </div>
+  </header>
+
+  <!-- Card -->
+  <div class="card-outer">
+    <div class="card-ring"></div>
+    <div class="card">
+      <div class="card-top-line"></div>
+      <div class="card-bot-line"></div>
+
+      <!-- All 4 corners -->
+      <svg class="cnr cnr-tr" viewBox="0 0 58 58" fill="none">
+        <path d="M58 0Q0 0 0 58" stroke="#c9a84c" stroke-width="1.8"/>
+        <path d="M58 13Q13 13 13 58" stroke="#c9a84c" stroke-width=".7" opacity=".5"/>
+        <circle cx="5.5" cy="5.5" r="3.8" fill="#c9a84c"/>
+        <circle cx="5.5" cy="5.5" r="10" stroke="#c9a84c" stroke-width=".5" fill="none" opacity=".4"/>
+      </svg>
+      <svg class="cnr cnr-tl" viewBox="0 0 58 58" fill="none">
+        <path d="M58 0Q0 0 0 58" stroke="#c9a84c" stroke-width="1.8"/>
+        <path d="M58 13Q13 13 13 58" stroke="#c9a84c" stroke-width=".7" opacity=".5"/>
+        <circle cx="5.5" cy="5.5" r="3.8" fill="#c9a84c"/>
+      </svg>
+      <svg class="cnr cnr-br" viewBox="0 0 58 58" fill="none">
+        <path d="M58 0Q0 0 0 58" stroke="#c9a84c" stroke-width="1.8"/>
+        <path d="M58 13Q13 13 13 58" stroke="#c9a84c" stroke-width=".7" opacity=".5"/>
+        <circle cx="5.5" cy="5.5" r="3.8" fill="#c9a84c"/>
+      </svg>
+      <svg class="cnr cnr-bl" viewBox="0 0 58 58" fill="none">
+        <path d="M58 0Q0 0 0 58" stroke="#c9a84c" stroke-width="1.8"/>
+        <path d="M58 13Q13 13 13 58" stroke="#c9a84c" stroke-width=".7" opacity=".5"/>
+        <circle cx="5.5" cy="5.5" r="3.8" fill="#c9a84c"/>
+      </svg>
+
+      <!-- Placeholder -->
+      <div class="placeholder" id="placeholder">
+        <svg class="book-icon" viewBox="0 0 76 76" fill="none">
+          <rect x="10" y="8" width="56" height="60" rx="7" stroke="#c9a84c" stroke-width="1.6" fill="none"/>
+          <line x1="38" y1="8" x2="38" y2="68" stroke="#c9a84c" stroke-width=".9" opacity=".35"/>
+          <path d="M19 24Q28.5 19 38 24" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M19 35Q28.5 30 38 35" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M19 46Q25 43 38 46" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M57 24Q47.5 19 38 24" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M57 35Q47.5 30 38 35" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M57 46Q51 43 38 46" stroke="#c9a84c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <circle cx="38" cy="59" r="4.5" stroke="#c9a84c" stroke-width="1.1" fill="none" opacity=".4"/>
+          <circle cx="38" cy="59" r="1.8" fill="#c9a84c" opacity=".5"/>
+        </svg>
+        <p class="ph-text">اضغط على الزر أدناه<br>لتظهر لك آية كريمة مع ترجمتها</p>
+      </div>
+
+      <!-- Verse block -->
+      <div class="verse-block" id="verseBlock">
+        <div class="verse-arabic" id="verseAr"></div>
+
+        <div class="v-divider"><div class="v-diamond"></div></div>
+
+        <div class="trans-box">
+          <div class="trans-label">English Translation</div>
+          <div class="trans-text" id="transText"></div>
+        </div>
+
+        <div class="meta-row" id="metaRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Button -->
+  <div class="btn-area">
+    <button class="main-btn" id="mainBtn" onclick="showVerse()">
+      <div class="btn-pulse"></div>
+      <div class="btn-label">
+        <svg class="btn-spark" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1L10.8 7 17 8 10.8 9 9 15 7.2 9 1 8 7.2 7Z" fill="#07070d"/>
+          <circle cx="14.5" cy="3" r="1.2" fill="#07070d" opacity=".5"/>
+          <circle cx="3.5" cy="14" r=".8" fill="#07070d" opacity=".4"/>
+        </svg>
+        <span id="btnText">اعرض آية كريمة</span>
+      </div>
+    </button>
+
+    <div class="prog-track" id="progTrack" style="opacity:0">
+      <div class="prog-fill" id="progFill" style="width:0%"></div>
+    </div>
+    <p class="hint-txt">كل ضغطة تفتح لك آية جديدة</p>
+  </div>
+
+  <footer class="footer-q">
+    ﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const verses = [
+  {
+    ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+    en:"In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of all the worlds — the Most Gracious, the Most Merciful — Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us on the straight path.",
+    surah:"الفاتحة",ayah:"١ – ٦",surahEn:"Al-Fatihah"
+  },
+  {
+    ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+    en:"Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth.",
+    surah:"البقرة",ayah:"٢٥٥",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+    en:"Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. Nor is there to Him any equivalent.",
+    surah:"الإخلاص",ayah:"١ – ٤",surahEn:"Al-Ikhlas"
+  },
+  {
+    ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+    surah:"البقرة",ayah:"٢٠١",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ",
+    en:"And when My servants ask you concerning Me — indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me and believe in Me, that they may be guided.",
+    surah:"البقرة",ayah:"١٨٦",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    en:"For indeed, with hardship will be ease. Indeed, with hardship will be ease.",
+    surah:"الشرح",ayah:"٥ – ٦",surahEn:"Ash-Sharh"
+  },
+  {
+    ar:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+    en:"So do not weaken and do not grieve, for you will be superior if you are true believers.",
+    surah:"آل عمران",ayah:"١٣٩",surahEn:"Ali 'Imran"
+  },
+  {
+    ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    en:"Sufficient for us is Allah, and He is the best Disposer of affairs.",
+    surah:"آل عمران",ayah:"١٧٣",surahEn:"Ali 'Imran"
+  },
+  {
+    ar:"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+    en:"So remember Me; I will remember you. And be grateful to Me, and do not deny Me.",
+    surah:"البقرة",ayah:"١٥٢",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ",
+    en:"And We send down of the Quran that which is a healing and a mercy to the believers.",
+    surah:"الإسراء",ayah:"٨٢",surahEn:"Al-Isra"
+  },
+  {
+    ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    en:"Indeed, Allah is with the patient.",
+    surah:"البقرة",ayah:"١٥٣",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    en:"Verily, in the remembrance of Allah do hearts find rest.",
+    surah:"الرعد",ayah:"٢٨",surahEn:"Ar-Ra'd"
+  },
+  {
+    ar:"رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي",
+    en:"My Lord, expand my breast for me and ease my task for me, and untie the knot from my tongue that they may understand my speech.",
+    surah:"طه",ayah:"٢٥ – ٢٨",surahEn:"Ta-Ha"
+  },
+  {
+    ar:"وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا",
+    en:"And rely upon Allah; and sufficient is Allah as Disposer of affairs.",
+    surah:"الأحزاب",ayah:"٣",surahEn:"Al-Ahzab"
+  },
+  {
+    ar:"وَقُل رَّبِّ زِدْنِي عِلْمًا",
+    en:"And say: My Lord, increase me in knowledge.",
+    surah:"طه",ayah:"١١٤",surahEn:"Ta-Ha"
+  },
+  {
+    ar:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",
+    en:"And whoever fears Allah — He will make for him a way out and will provide for him from where he does not expect.",
+    surah:"الطلاق",ayah:"٢ – ٣",surahEn:"At-Talaq"
+  },
+  {
+    ar:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+    en:"Indeed, to Allah we belong, and indeed to Him we will return.",
+    surah:"البقرة",ayah:"١٥٦",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ",
+    en:"And be patient, and your patience is not but through Allah.",
+    surah:"النحل",ayah:"١٢٧",surahEn:"An-Nahl"
+  },
+  {
+    ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    en:"O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
+    surah:"البقرة",ayah:"١٥٣",surahEn:"Al-Baqarah"
+  },
+  {
+    ar:"إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا",
+    en:"Indeed, Allah and His angels send blessings upon the Prophet. O you who have believed, ask blessings upon him and ask Allah to grant him peace.",
+    surah:"الأحزاب",ayah:"٥٦",surahEn:"Al-Ahzab"
+  }
+];
+
+// ══════════════════════════════════════════
+// STARS
+// ══════════════════════════════════════════
+(function() {
+  const c = document.getElementById('stars');
+  for (let i = 0; i < 170; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()*2.5+0.4, g = Math.random()<.14;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;
+      background:${g?'#e8c96a':'#f5e6b3'};--d:${(Math.random()*5+2).toFixed(1)}s;
+      --delay:${(Math.random()*7).toFixed(1)}s;--op:${(Math.random()*.55+.1).toFixed(2)};`;
+    c.appendChild(s);
+  }
+  for (let i = 0; i < 5; i++) {
+    const sh = document.createElement('div'); sh.className='shoot';
+    sh.style.cssText=`top:${Math.random()*35}%;left:${Math.random()*75}%;
+      --angle:${28+Math.random()*32}deg;--sd:${(Math.random()*9+7).toFixed(1)}s;
+      --sdelay:${(Math.random()*12).toFixed(1)}s;`;
+    c.appendChild(sh);
+  }
+})();
+
+// ══════════════════════════════════════════
+// RIPPLE
+// ══════════════════════════════════════════
+document.getElementById('mainBtn').addEventListener('click', function(e) {
+  const r = document.createElement('span'); r.className='ripple';
+  const rect = this.getBoundingClientRect(), sz = Math.max(rect.width,rect.height);
+  r.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px;`;
+  this.appendChild(r); setTimeout(()=>r.remove(),600);
+});
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ══════════════════════════════════════════
+// COPY
+// ══════════════════════════════════════════
+function copyVerse(e, ar, en, surah, ayah) {
+  e.stopPropagation();
+  const b = e.currentTarget;
+  const txt = `﴿ ${ar} ﴾\n\n"${en}"\n\n— سورة ${surah}، الآية ${ayah}`;
+  navigator.clipboard.writeText(txt).then(()=>{
+    b.classList.add('copied');
+    b.innerHTML=`<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> تم النسخ`;
+    toast('✦ تم نسخ الآية الكريمة');
+    setTimeout(()=>{
+      b.classList.remove('copied');
+      b.innerHTML=copyIcon+'نسخ';
+    },2600);
+  });
+}
+const copyIcon=`<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="4" width="7" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 3V2.5A1.5 1.5 0 015.5 1h5A1.5 1.5 0 0112 2.5v5A1.5 1.5 0 0110.5 9H10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+
+// ══════════════════════════════════════════
+// ARABIC NUMERALS
+// ══════════════════════════════════════════
+const arNum = n => String(n).replace(/\d/g, d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+// ══════════════════════════════════════════
+// MAIN
+// ══════════════════════════════════════════
+let lastIdx=-1, count=0;
+
+function showVerse() {
+  const btn    = document.getElementById('mainBtn');
+  const bTxt   = document.getElementById('btnText');
+  const ph     = document.getElementById('placeholder');
+  const vBlock = document.getElementById('verseBlock');
+  const vAr    = document.getElementById('verseAr');
+  const tTxt   = document.getElementById('transText');
+  const mRow   = document.getElementById('metaRow');
+  const cPill  = document.getElementById('counterPill');
+  const cNum   = document.getElementById('cn');
+  const pTrack = document.getElementById('progTrack');
+  const pFill  = document.getElementById('progFill');
+
+  btn.disabled=true; bTxt.textContent='جارٍ التحميل…';
+  vBlock.classList.remove('show');
+  ph.classList.add('gone');
+
+  let idx;
+  do { idx=Math.floor(Math.random()*verses.length); } while(idx===lastIdx);
+  lastIdx=idx; count++;
+  const v=verses[idx];
+
+  // shimmer
+  vAr.textContent=''; vAr.classList.add('shimmer');
+  tTxt.textContent=''; tTxt.classList.add('shimmer');
+  mRow.innerHTML='';
+
+  cPill.style.opacity='1'; pTrack.style.opacity='1';
+
+  setTimeout(()=>{
+    vAr.classList.remove('shimmer'); vAr.textContent=v.ar;
+    tTxt.classList.remove('shimmer'); tTxt.textContent=v.en;
+
+    // escape for onclick
+    const arE=v.ar.replace(/'/g,"\\'"), enE=v.en.replace(/'/g,"\\'"),
+          sE=v.surah.replace(/'/g,"\\'");
+
+    mRow.innerHTML=`
+      <div class="meta-chip chip-surah">
+        <span class="chip-dot"></span>
+        سورة ${v.surah} &nbsp;·&nbsp; ${v.surahEn}
+      </div>
+      <div class="meta-chip chip-ayah">
+        <span class="chip-dot"></span>
+        الآية ${v.ayah}
+      </div>
+      <button class="copy-btn" onclick="copyVerse(event,'${arE}','${enE}','${sE}','${v.ayah}')">
+        ${copyIcon}نسخ
+      </button>`;
+
+    vBlock.classList.add('show');
+
+    // counter flip
+    cNum.classList.add('flip');
+    setTimeout(()=>{ cNum.textContent=arNum(count); cNum.classList.remove('flip'); },150);
+
+    // progress
+    const pct=((count%verses.length)||verses.length)/verses.length*100;
+    pFill.style.width=pct+'%';
+
+    btn.disabled=false;
+    bTxt.textContent='آية أخرى  ✦';
+  },900);
+}
+</script>
+</body>
+</html>
